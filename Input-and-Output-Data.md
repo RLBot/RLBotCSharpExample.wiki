@@ -45,64 +45,64 @@ Here is a sample GameTickPacket presented in a JSON-like format for clarity.
 ```
 packet:
 {
-    'Players':
+    Players:
     [
         {
-            'Physics':
+            Physics:
             {
-                'Location': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-                'Rotation': {'Pitch': 0.0f, 'Yaw': 0.0f, 'Roll': 0.0f},
-                'Velocity': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-                'AngularVelocity': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f}
+                Location: {X: 0f, Y: 0f, Z: 0f},
+                Rotation: {Pitch: 0f, Yaw: 0f, Roll: 0f},
+                Velocity: {X: 0f, Y: 0f, Z: 0f},
+                AngularVelocity: {X: 0f, Y: 0f, Z: 0f}
             },
-            'IsDemolished': false,
-            'HasWheelContact': true,
-            'IsSupersonic': false,
-            'IsBot': true,
-            'Jumped': false,
-            'DoubleJumped': true,
-            'Name': 'CSharpExample',
-            'Team': 0,
-            'Boost': 48.0f,
-            'Hitbox': {'Length': 118f, 'Width': 84f, 'Height': 36f}
+            IsDemolished: false,
+            HasWheelContact: true,
+            IsSupersonic: false,
+            IsBot: true,
+            Jumped: false,
+            DoubleJumped: true,
+            Name: CSharpExample,
+            Team: 0,
+            Boost: 48f,
+            Hitbox: {Length: 118f, Width: 84f, Height: 36f}
         },
         { ... }
     ],
-    'PlayersLength': 2,
-    'BoostPadStates':
+    PlayersLength: 2,
+    BoostPadStates:
     [
         {
-            'IsActive': true,
-            'Timer': 0.0f
+            IsActive: true,
+            Timer: 0f
         },
         { ... }
     ],
-    'BoostPadStatesLength': 36,
-    'Ball':
+    BoostPadStatesLength: 36,
+    Ball:
     {
-        'Physics':
+        Physics:
         {
-            'Location': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-            'Rotation': {'Pitch': 0.0f, 'Yaw': 0.0f, 'Roll': 0.0f},
-            'Velocity': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-            'AngularVelocity': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f}
+            Location: {X: 0f, Y: 0f, Z: 0f},
+            Rotation: {Pitch: 0f, Yaw: 0f, Roll: 0f},
+            Velocity: {X: 0f, Y: 0f, Z: 0f},
+            AngularVelocity: {X: 0f, Y: 0f, Z: 0f}
         },
-        'LatestTouch':
+        LatestTouch:
         {
-            'PlayerName': 'CSharpExample (2)',
-            'time_seconds': 120.63,
-            'Location': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-            'Normal': {'X': 0.0f, 'Y': 0.0f, 'Z': 0.0f},
-            'Team': 0,
-            'PlayerIndex': 0
+            PlayerName: CSharpExample (2),
+            GameSeconds: 120.63f,
+            Location: {X: 0f, Y: 0f, Z: 0f},
+            Normal: {X: 0f, Y: 0f, Z: 0f},
+            Team: 0,
+            PlayerIndex: 0
         },
-        'DropShotInfo':
+        DropShotInfo:
         {
-            'DamageIndex': 0,
-            'AbsorbedForce': 0f,
-            'ForceAccumRecent': 0
+            DamageIndex: 0,
+            AbsorbedForce: 0f,
+            ForceAccumRecent: 0
         }
-        'ShapeType':
+        ShapeType:
         {
             (enum)
             NONE = 0,
@@ -111,27 +111,27 @@ packet:
             CylinderShape = 3
         }
     },
-    'GameInfo':
+    GameInfo:
     {
-        'SecondsElapsed': 405.12f,
-        'GameTimeRemaining': 34.0f,
-        'IsOvertime': false,
-        'IsUnlimitedTime': false,
-        'IsRoundActive': true,
-        'IsKickoffPause': false,
-        'IsMatchEnded': false,
-        'WorldGravityZ': -650.0f,
-        'GameSpeed': 1.0f
+        SecondsElapsed: 405.12f,
+        GameTimeRemaining: 34f,
+        IsOvertime: false,
+        IsUnlimitedTime: false,
+        IsRoundActive: true,
+        IsKickoffPause: false,
+        IsMatchEnded: false,
+        WorldGravityZ: -650f,
+        GameSpeed: 1f
     },
-    'Teams':
+    Teams:
     [
         {
-            'TeamIndex': 0,
-            'Score': 7
+            TeamIndex: 0,
+            Score: 7
         },
         { ... }
     ],
-    'TeamsLength': 2,
+    TeamsLength: 2,
 }
 ```
 
@@ -160,6 +160,64 @@ The ControllerState has the following attributes:
   Boost: bool; // true if you want to press the boost button
   Handbrake: bool; // true if you want to press the handbrake button
   UseItem: bool; // true if you want to use a rumble item
+}
+```
+
+
+## Field Info
+A few values are constant, like the locations of boosts and goals. Some of these can be found in the FieldInfo data.
+
+You can retrieve this information by calling `GetFieldInfo()` in your class that inherits the Bot class:
+
+```CSharp
+public override Controller GetOutput(rlbot.flat.GameTickPacket rawPacket)
+{
+    // Get the locations of all the big boost pads
+    rlbot.flat.FieldInfo fieldInfo = GetFieldInfo();
+
+    Vector3[] boostPads = new Vector3[fieldInfo.BoostPadsLength];
+
+    for (int i = 0; i < fieldInfo.BoostPadsLength; i++)
+        if (fieldInfo.BoostPads(i).Value.IsFullBoost)
+            boostPads[i] = fieldInfo.BoostPads(i).Value.Location.Value.ToVector3();
+
+    ...
+}
+```
+
+`.ToVector3()` can be an extension method that converts `rlbot.flat.Vector3` objects to your own Vector3. Here's an example:
+
+```CSharp
+public static Vector3 ToVector3(this rlbot.flat.Vector3 vector)
+{
+    return new Vector3(vector.X, vector.Y, vector.Z);
+}
+```
+
+
+FieldInfo contains the following:
+
+```CSharp
+FieldInfo:
+{
+    BoostPads:
+    [
+        {
+            Location: {X: -3584f, Y: 0f, Z: 73f},
+            IsFullBoost: true
+        },
+        { ... }
+    ],
+    BoostPadsLength: 50,
+    Goals: [
+        {
+            TeamNum: 0,
+            Location: {X: 0f, Y: 1f, Z: 0f},
+            Direction: {X: 0f, Y: -5120f, Z: 312f},
+        },
+        { ... }
+    ],
+    Goals: 2
 }
 ```
 
