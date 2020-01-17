@@ -11,6 +11,5 @@ Main website: http://www.rlbot.org/
 - [Subreddit](https://www.reddit.com/r/RocketLeagueBots/)
 
 # Documentation (not C# specific)
-- [Input and output data](https://github.com/RLBot/RLBotPythonExample/wiki/Input-and-Output-Data)
 - [Rendering drawings on screen](https://github.com/RLBot/RLBot/wiki/Rendering)
 - [Main wiki](https://github.com/RLBot/RLBot/wiki)
