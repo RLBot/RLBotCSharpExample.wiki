@@ -42,7 +42,7 @@ public override Controller GetOutput(rlbot.flat.GameTickPacket packet)
 
 Here is a sample GameTickPacket presented in a JSON-like format for clarity.
 
-```
+```CSharp
 packet:
 {
     Players:
@@ -149,7 +149,7 @@ public override Controller GetOutput(rlbot.flat.GameTickPacket rawPacket)
 
 The ControllerState has the following attributes:
 
-```
+```CSharp
 {
   Throttle: float; // -1 for full reverse, 1 for full forward
   Steer: float; // -1 for full left, 1 for full right
