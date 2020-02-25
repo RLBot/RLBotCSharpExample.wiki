@@ -13,3 +13,6 @@ Main website: http://www.rlbot.org/
 # Documentation (not C# specific)
 - [Rendering drawings on screen](https://github.com/RLBot/RLBot/wiki/Rendering)
 - [Main wiki](https://github.com/RLBot/RLBot/wiki)
+
+# Community tutorials/guides
+- [Building a state system for RLBot in C#](https://theblocks.github.io/state.html)
