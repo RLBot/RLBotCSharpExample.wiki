@@ -15,4 +15,4 @@ Main website: http://www.rlbot.org/
 - [Main wiki](https://github.com/RLBot/RLBot/wiki)
 
 # Community tutorials/guides
-- [Building a state system for RLBot in C#](https://theblocks.github.io/state.html)
+- [Building a state system for RLBot in C#](https://theblocks.github.io/posts/state.html)
