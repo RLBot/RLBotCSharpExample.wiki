@@ -16,3 +16,4 @@ Main website: http://www.rlbot.org/
 
 # Community tutorials/guides
 - [Building a state system for RLBot in C#](https://theblocks.github.io/posts/state.html)
+- [Dodges in RLBot in C#](https://theblocks.github.io/posts/dodges.html)
