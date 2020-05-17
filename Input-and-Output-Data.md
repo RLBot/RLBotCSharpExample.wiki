@@ -3,7 +3,7 @@ Input and output data are controlled by this specification: https://github.com/R
 Based on that file, classes are auto-generated in the `rlbot.flat` namespace, e.g. `rlbot.flat.GameTickPacket`.
 
 ## Using internal data structures
-Although not shown in the C# example, it is strongly recommended that you convert structures like the GameTickPacket into your own internal data structures. Here are some reasons to do so:
+As in the C# example, it is strongly recommended that you convert structures like the GameTickPacket into your own internal data structures. Here are some reasons to do so:
  - It is generally wise in software engineering to translate to your own business objects. If the framework changes the data format, you will only need to alter your code in one place (the translation), and your complicated bot logic can stay the same.
  - The classes in the rlbot.flat namespace are not particularly useful. They have no functions and their read access is a bit slow because the data is stored in a way that you might not expect.
 - By using your own version of the structures, you get to avoid the displeasing .Value syntax (nullables) that is generated through FlatBuffers.
