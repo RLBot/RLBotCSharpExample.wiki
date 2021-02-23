@@ -7,6 +7,10 @@ Example rendering code:
 Renderer.DrawString2D("Hello world!", Colors.Red, new Vector2(0, 0), 3, 3);
 ```
 
+### Enabling/disabling of rendering
+
+When installing the RLBotGUI, rendering will be disabled by default. You can turn it on by clicking 'Extra' and ticking 'Enable Rendering' in the GUI. However, rendering can also be enabled or disabled any time using the `page up` and `page down` keys, respectively. So if your rendering isn't appearing, make sure to press `page up` before panicking.
+
 ## Precautions
 
 If you get errors with not finding colors, make sure you've added `using System.Windows.Media;` at the top of the file and you've added`PresentationCore.dll` in your solution's references. You might want to also add `using Color = System.Windows.Media.Color;` at the start of your file for convenience.
