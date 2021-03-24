@@ -17,7 +17,7 @@ Note that after the conversion, you'll still have a `packages.config` file. You'
 You'll probably get compile errors, but don't panic! We're going to fix them in the next sections.
 
 # Upgrading RLBotDotNet in your project
-To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your NuGet client of choice. This is usually going to be in your IDE. Choose one of the approaches that you prefer the most.
+To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your NuGet client of choice. This is usually going to be in your IDE. Choose the approach that you prefer the most.
 
 ## Upgrading in Visual Studio
 1. In Visual Studio, right click on the Bot C# project and choose "Manage NuGet Packages..."
