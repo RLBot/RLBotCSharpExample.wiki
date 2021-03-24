@@ -39,9 +39,17 @@ To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your Nu
 # Taking care of breaking changes
 After upgrading RLBotDotNet version, you'll need to take care of a few breaking changes.
 
-## `System.Windows.Media.Color` to `System.Drawing.Color`
+## System.Windows.Media.Color to System.Drawing.Color
 The `Renderer` class now uses `System.Drawing.Color`.
+
 ### Changes required
 * Remove the `using System.Windows.Media;` line and add `using System.Drawing;`.
 * Instead of `System.Windows.Media.Colors.Black` (or whatever color you're using), you need to use `System.Drawing.Color.Black`.
 * Instead of `System.Windows.Media.Color.FromRgb(255, 255, 255)`, you need to use `System.Drawing.Color.FromArgb(255, 255, 255)`.
+
+## Casing changed for fields in Bot class
+The public fields `name`, `team`, and `index` are now called `Name`, `Team`, and `Index`. This is to keep them in line with common C# naming conventions.
+
+### Changes required
+* Rename `name`, `team`, and `index` to `Name`, `Team`, and `Index` respectively.
+   * Your IDE will likely have a feature to quickly rename unknown symbols. If not, you can always use the find and replace feature.
