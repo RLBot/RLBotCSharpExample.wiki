@@ -6,7 +6,7 @@ While upgrading from RLBotDotNet 1.x to 2.x should be a largely smooth process, 
 It's recommended you upgrade your project from .NET Framework 4.x to .NET 5. The simplest way to upgrade to .NET 5 is with https://github.com/dotnet/try-convert/. Follow the instructions to install try-convert, and then run `try-convert -tfm net5` in the command line. Run this command in the directory where your .sln file is located.
 
 You'll likely have the following lines in your `Bot.csproj` file:
-```
+```xml
 <UseWPF>true</UseWPF>
 <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
 ```
