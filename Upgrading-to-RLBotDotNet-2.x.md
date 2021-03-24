@@ -17,7 +17,7 @@ Note that after the conversion, you'll still have a `packages.config` file. You'
 You'll probably get compile errors, but don't panic! We're going to fix them in the next sections.
 
 # Upgrading RLBotDotNet in your project
-To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your NuGet client of choice. This is usually going to be in your IDE.
+To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your NuGet client of choice. This is usually going to be in your IDE. Choose one of the approaches that you prefer the most.
 
 ## Upgrading in Visual Studio
 1. In Visual Studio, right click on the Bot C# project and choose "Manage NuGet Packages..."
@@ -31,7 +31,8 @@ To upgrade your RLBotDotNet version to 2.x, you'll need to upgrade it in your Nu
 1. Click the Upgrade button next to the dropdown to upgrade.
 
 ## Upgrading with the dotnet CLI
-1. In the command line in the directory with your bot's csproj, run `dotnet remove package RLBot.Framework`.
+1. In the command line, run `dotnet remove package RLBot.Framework`.
+   * This needs to be run in the directory that contains your bot's csproj.
 1. Then run `dotnet add package RLBot.Framework`.
    * By default, this command adds the latest version of the package. If you want to add a specific version, add the `--version` flag (e.g. `dotnet add package RLBot.Framework --version 2.0.0`).
 
