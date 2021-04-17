@@ -52,4 +52,5 @@ The public fields `name`, `team`, and `index` are now called `Name`, `Team`, and
 
 ### Changes required
 * Rename `name`, `team`, and `index` to `Name`, `Team`, and `Index` respectively.
-   * Your IDE will likely have a feature to quickly rename unknown symbols. If not, you can always use the find and replace feature.
+   * Your IDE will likely have a feature to quickly rename these symbols. If not, you can always use the find and replace feature.
+   * The old `name`, `team`, and `index` fields have the Obsolete attribute, which will have a compile-time error if you try to use them. This makes it easier for you to find out where you need to rename the fields.
