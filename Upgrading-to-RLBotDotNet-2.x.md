@@ -1,4 +1,4 @@
-RLBotDotNet 2.x targets .NET Standard 2.0 so you can use `.NET 5+`, `.NET Core 2.0+`, and `.NET Framework 4.6.1+`. The previous version of RLBotDotNet (1.x) targeted only `.NET Framework 4.6.1+`. Note: the `+` denotes any version equivalent or greater.
+RLBotDotNet 2.x targets .NET Standard 2.0 so you can use `.NET 5+`, `.NET Core 2.0+`, and `.NET Framework 4.6.1+`. The previous version of RLBotDotNet (1.x) targeted only `.NET Framework 4.6.1+`. (Note: the `+` denotes any version equivalent or greater.)
 
 While upgrading from RLBotDotNet 1.x to 2.x should be a largely smooth process, there are a few breaking changes you need to keep in mind. Please follow these sections in order when upgrading your bot.
 
