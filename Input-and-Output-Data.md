@@ -8,15 +8,17 @@ As in the C# example, it is strongly recommended that you convert structures lik
  - The classes in the rlbot.flat namespace are not particularly useful. They have no functions and their read access is a bit slow because the data is stored in a way that you might not expect.
 - By using your own version of the structures, you get to avoid the displeasing .Value syntax (nullables) that is generated through FlatBuffers.
 
+**The example bot already comes with internal data structures that you can use.** These processed structures can be extended to fit your needs, or you can throw them away entirely.
+
 ## Bot class
 The Bot class (the class that your own bot should inherit) has some useful values that we can read from in order to get some basic information about the car that we are controlling, the team our car is on, and even the name of our car in the game.
 
-These values are public readonly properties in the Bot class. Some useful values to know are:
+These values are public `readonly` properties in the Bot class. Some useful values to know are:
 
 ```CSharp
-this.team;          // The team that our bot is on
-this.name;          // Our bot's in-game name
-this.index;         // The index of the car our agent is controlling
+this.Team;          // The team that our bot is on
+this.Name;          // Our bot's in-game name
+this.Index;         // The index of the car our agent is controlling
 ```
 Note that you don't need to write `this` unless there is name shadowing. It was added above to clarify that it is part of the Bot class.
 
@@ -29,7 +31,8 @@ Getting values from the packet is simple:
 public override Controller GetOutput(rlbot.flat.GameTickPacket packet)
 {
     // Get the location of our car
-    // It is strongly recommended that you convert rlbot.flat.GameTickPacket into your own internal structure before using any game data
+    // It is strongly recommended that you convert rlbot.flat.GameTickPacket into your own internal structure before
+    // using any game data, or use the processed versions as shown in the example.
     rlbot.flat.Vector3 carLocation = rawPacket.Players(this.index)?.Physics?.Location.Value;
 
     ...
