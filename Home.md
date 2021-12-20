@@ -14,6 +14,7 @@ Main website: http://www.rlbot.org/
 - [Rendering drawings on screen](https://github.com/RLBot/RLBot/wiki/Rendering)
 - [Main wiki](https://github.com/RLBot/RLBot/wiki)
 
-# Community tutorials/guides
+# Community resources
+- [RedUtils: A set of tools for making bots in C#](https://github.com/ItsCodeRed/RedUtils)
 - [Building a state system for RLBot in C#](https://theblocks.github.io/posts/state.html)
 - [Dodges in RLBot in C#](https://theblocks.github.io/posts/dodges.html)
