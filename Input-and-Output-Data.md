@@ -39,7 +39,7 @@ public override Controller GetOutput(rlbot.flat.GameTickPacket packet)
 }
 ```
 
-**NOTE:** Some properties in the GameTickPacket don't implement `IEnumerable` as you may expect. For example, `GameTickPacket.Players` is not an `IEnumerable` but instead a method. To get the length of one of these structures, use the property that specifies the length (e.g. `PlayersLength`). This is one of the reasons you should convert everything you use from the GameTickPacket into your own internal data structure!
+**NOTE:** Some properties in the GameTickPacket don't implement `IEnumerable` as you may expect. For example, `GameTickPacket.Players` is not an `IEnumerable` but instead a method. To get the length of one of these structures, use the property that specifies the length (e.g. `PlayersLength`). This is one of the reasons you should convert everything you use from the GameTickPacket into your own internal data structure! The internal data structure in the example bot uses arrays so `IEnumerable` is already implemented for those fields.
 
 ### Sample GameTickPacket
 
